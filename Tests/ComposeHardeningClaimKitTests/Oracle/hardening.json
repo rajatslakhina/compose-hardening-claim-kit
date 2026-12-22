@@ -1,0 +1,2974 @@
+{
+ "cases": {
+  "baseline": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {}
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "922fad346e5a",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddAll": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "ALL"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - ALL\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "ALL"
+     ],
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "5c725909d582",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "000001ffffffffff",
+    "CapEff": "000001ffffffffff",
+    "CapPrm": "000001ffffffffff",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddAndDropSame": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_ADMIN"
+     ],
+     "cap_drop": [
+      "NET_ADMIN"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - NET_ADMIN\n    cap_drop:\n      - NET_ADMIN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "NET_ADMIN"
+     ],
+     "CapDrop": [
+      "NET_ADMIN"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "afcf5fc82971",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80435fb",
+    "CapEff": "00000000a80435fb",
+    "CapPrm": "00000000a80435fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddLower": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "net_admin"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - net_admin\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "net_admin"
+     ],
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "bc0bed7b3184",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80435fb",
+    "CapEff": "00000000a80435fb",
+    "CapPrm": "00000000a80435fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddNetAdmin": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_ADMIN"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - NET_ADMIN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "NET_ADMIN"
+     ],
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "66f98d5149a6",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80435fb",
+    "CapEff": "00000000a80435fb",
+    "CapPrm": "00000000a80435fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddPrefix": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "CAP_NET_ADMIN"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - CAP_NET_ADMIN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "CAP_NET_ADMIN"
+     ],
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "c71c21de35fe",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80435fb",
+    "CapEff": "00000000a80435fb",
+    "CapPrm": "00000000a80435fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capAddString": {
+   "action": "up",
+   "config": {
+    "error": "validating capAddString/compose.yaml: services.s.cap_add must be a list",
+    "exit": 15,
+    "model": null
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add: NET_ADMIN\n"
+  },
+  "capAddUnknown": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_FOO"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid CapAdd: unknown capability: \"CAP_NET_FOO\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - NET_FOO\n",
+   "inspect": null
+  },
+  "capAddUnknownCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_FOO"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid CapAdd: unknown capability: \"CAP_NET_FOO\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_add:\n      - NET_FOO\n",
+   "inspect": null
+  },
+  "capDropAll": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_drop": [
+      "ALL"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - ALL\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": [
+      "ALL"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "bfc4d42457d5",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "0000000000000000",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capDropAllAddBind": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_BIND_SERVICE"
+     ],
+     "cap_drop": [
+      "ALL"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - ALL\n    cap_add:\n      - NET_BIND_SERVICE\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "NET_BIND_SERVICE"
+     ],
+     "CapDrop": [
+      "ALL"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "8483d1e4eb03",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "0000000000000400",
+    "CapEff": "0000000000000400",
+    "CapPrm": "0000000000000400",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capDropAllAddChown": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "CHOWN"
+     ],
+     "cap_drop": [
+      "ALL"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - ALL\n    cap_add:\n      - CHOWN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "CHOWN"
+     ],
+     "CapDrop": [
+      "ALL"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "3cb6cce88be7",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "0000000000000001",
+    "CapEff": "0000000000000001",
+    "CapPrm": "0000000000000001",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capDropAllLower": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_drop": [
+      "all"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - all\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": [
+      "all"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "8a975a6254dd",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "0000000000000000",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capDropChown": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_drop": [
+      "CHOWN"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - CHOWN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": [
+      "CHOWN"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "15109cb19864",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fa",
+    "CapEff": "00000000a80425fa",
+    "CapPrm": "00000000a80425fa",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "capDropOne": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_drop": [
+      "NET_RAW"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    cap_drop:\n      - NET_RAW\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": [
+      "NET_RAW"
+     ],
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "2bf0be2980f4",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80405fb",
+    "CapEff": "00000000a80405fb",
+    "CapPrm": "00000000a80405fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "execReadOnly": {
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sleep\", \"300\"]\n    read_only: true\n",
+   "steps": [
+    {
+     "error": "touch: cannot touch '/probe-exec': Read-only file system",
+     "exit": 1,
+     "out": "",
+     "script": "touch /probe-exec",
+     "user": null
+    },
+    {
+     "error": "touch: cannot touch '/etc/probe-exec': Read-only file system",
+     "exit": 1,
+     "out": "",
+     "script": "touch /etc/probe-exec",
+     "user": "root"
+    },
+    {
+     "error": "",
+     "exit": 0,
+     "out": "0",
+     "script": "id -u",
+     "user": null
+    }
+   ]
+  },
+  "execUser": {
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sleep\", \"300\"]\n    user: \"1000\"\n",
+   "steps": [
+    {
+     "error": "",
+     "exit": 0,
+     "out": "1000",
+     "script": "id -u",
+     "user": null
+    },
+    {
+     "error": "",
+     "exit": 0,
+     "out": "0",
+     "script": "id -u",
+     "user": "root"
+    },
+    {
+     "error": "",
+     "exit": 0,
+     "out": "0",
+     "script": "id -u",
+     "user": "0"
+    }
+   ]
+  },
+  "groupAdd": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "group_add": [
+      "1234"
+     ],
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n    group_add:\n      - \"1234\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": [
+      "1234"
+     ],
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "d61b27a0ba63",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46,1234",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "nnpBare": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privileges"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privileges\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "no-new-privileges"
+     ],
+     "Tmpfs": null
+    },
+    "id": "123691c84aef",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "nnpColonTrue": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privileges:true"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privileges:true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "no-new-privileges:true"
+     ],
+     "Tmpfs": null
+    },
+    "id": "855a19beb921",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "nnpEquals": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privileges=true"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privileges=true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "no-new-privileges=true"
+     ],
+     "Tmpfs": null
+    },
+    "id": "1525c203f2a2",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "nnpFalse": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privileges:false"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privileges:false\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "no-new-privileges:false"
+     ],
+     "Tmpfs": null
+    },
+    "id": "b8b1c83cc992",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "nnpMapping": {
+   "action": "up",
+   "config": {
+    "error": "validating nnpMapping/compose.yaml: services.s.security_opt.0 must be a string",
+    "exit": 15,
+    "model": null
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privileges: true\n"
+  },
+  "nnpServiceKey": {
+   "action": "up",
+   "config": {
+    "error": "validating nnpServiceKey/compose.yaml: services.s Additional property no_new_privileges is not allowed",
+    "exit": 15,
+    "model": null
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    no_new_privileges: true\n"
+  },
+  "nnpTypo": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privilege:true"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid --security-opt 2: \"no-new-privilege:true\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privilege:true\n",
+   "inspect": null
+  },
+  "nnpTypoCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privilege:true"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid --security-opt 2: \"no-new-privilege:true\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no-new-privilege:true\n",
+   "inspect": null
+  },
+  "nnpUnderscore": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no_new_privileges:true"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid --security-opt 2: \"no_new_privileges:true\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no_new_privileges:true\n",
+   "inspect": null
+  },
+  "nnpUnderscoreCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no_new_privileges:true"
+     ]
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: invalid --security-opt 2: \"no_new_privileges:true\"",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    security_opt:\n      - no_new_privileges:true\n",
+   "inspect": null
+  },
+  "nnpUser": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "security_opt": [
+      "no-new-privileges:true"
+     ],
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n    security_opt:\n      - no-new-privileges:true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "no-new-privileges:true"
+     ],
+     "Tmpfs": null
+    },
+    "id": "03c3c46d0183",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "1",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "privileged": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "privileged": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    privileged: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": true,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "label=disable"
+     ],
+     "Tmpfs": null
+    },
+    "id": "bd68d7626aae",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "000001ffffffffff",
+    "CapEff": "000001ffffffffff",
+    "CapPrm": "000001ffffffffff",
+    "NoNewPrivs": "0",
+    "Seccomp": "0",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "189",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "rw",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "privilegedCapDrop": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_drop": [
+      "ALL"
+     ],
+     "privileged": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    privileged: true\n    cap_drop:\n      - ALL\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": [
+      "ALL"
+     ],
+     "GroupAdd": null,
+     "Privileged": true,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "label=disable"
+     ],
+     "Tmpfs": null
+    },
+    "id": "44dbfeed6b37",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "000001ffffffffff",
+    "CapEff": "000001ffffffffff",
+    "CapPrm": "000001ffffffffff",
+    "NoNewPrivs": "0",
+    "Seccomp": "0",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "189",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "rw",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "privilegedReadOnly": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "privileged": true,
+     "read_only": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    privileged: true\n    read_only: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": true,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": [
+      "label=disable"
+     ],
+     "Tmpfs": null
+    },
+    "id": "ee68b55cfce4",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "000001ffffffffff",
+    "CapEff": "000001ffffffffff",
+    "CapPrm": "000001ffffffffff",
+    "NoNewPrivs": "0",
+    "Seccomp": "0",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "189",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "rw",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "fail",
+    "uid": "0"
+   }
+  },
+  "privilegedUser": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "privileged": true,
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    privileged: true\n    user: \"1000\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": true,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": [
+      "label=disable"
+     ],
+     "Tmpfs": null
+    },
+    "id": "2aaf82ffab76",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "000001ffffffffff",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "0",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "189",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "rw",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "readOnly": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "8488afd87d70",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "fail",
+    "uid": "0"
+   }
+  },
+  "readOnlyFalse": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {}
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: false\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "275bd252586a",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "readOnlyQuoted": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: \"true\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "88d10d995958",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "fail",
+    "uid": "0"
+   }
+  },
+  "readOnlyTmpfs": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "tmpfs": [
+      "/tmp"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n    tmpfs:\n      - /tmp\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": {
+      "/tmp": ""
+     }
+    },
+    "id": "cfc8df70b22d",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "1003812",
+    "tmpType": "tmpfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "readOnlyVolume": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "volumes": [
+      {
+       "source": "data",
+       "target": "/data",
+       "type": "volume",
+       "volume": {}
+      }
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n    volumes:\n      - data:/data\nvolumes:\n  data: {}\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "8ca26f7a00c8",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "0:0",
+    "dataWrite": "ok",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "fail",
+    "uid": "0"
+   }
+  },
+  "restartTmpfs": {
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sleep\", \"300\"]\n    tmpfs:\n      - /tmp\n",
+   "steps": [
+    {
+     "error": "",
+     "exit": 0,
+     "out": "",
+     "script": "touch /tmp/keep /keep-root",
+     "user": null
+    },
+    {
+     "exit": 0,
+     "step": "restart"
+    },
+    {
+     "error": "ls: cannot access '/tmp/keep': No such file or directory",
+     "exit": 2,
+     "out": "",
+     "script": "ls /tmp/keep",
+     "user": null
+    },
+    {
+     "error": "",
+     "exit": 0,
+     "out": "/keep-root",
+     "script": "ls /keep-root",
+     "user": null
+    }
+   ]
+  },
+  "tmpfsExecOption": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "tmpfs": [
+      "/tmp:exec"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n    tmpfs:\n      - /tmp:exec\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": {
+      "/tmp": "exec"
+     }
+    },
+    "id": "aa15ca10c552",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "1003812",
+    "tmpType": "tmpfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "tmpfsSized": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "tmpfs": [
+      "/tmp:size=8m,mode=1777"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n    tmpfs:\n      - /tmp:size=8m,mode=1777\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": {
+      "/tmp": "size=8m,mode=1777"
+     }
+    },
+    "id": "374c901e039d",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "8192",
+    "tmpType": "tmpfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "tmpfsString": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "tmpfs": [
+      "/tmp"
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    read_only: true\n    tmpfs: /tmp\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": {
+      "/tmp": ""
+     }
+    },
+    "id": "0f24c76ee38a",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "1003812",
+    "tmpType": "tmpfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "userBareInt": {
+   "action": "up",
+   "config": {
+    "error": "validating userBareInt/compose.yaml: services.s.user must be a string",
+    "exit": 15,
+    "model": null
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: 1000\n"
+  },
+  "userBarePair": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "1000:1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: 1000:1000\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "9467f7569e0f",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000:1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "userCapAdd": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "cap_add": [
+      "NET_ADMIN",
+      "CHOWN"
+     ],
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n    cap_add:\n      - NET_ADMIN\n      - CHOWN\n",
+   "inspect": {
+    "host": {
+     "CapAdd": [
+      "NET_ADMIN",
+      "CHOWN"
+     ],
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "e5490e89d358",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80435fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "userName": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "appuser"
+    }
+   },
+   "create": {
+    "error": "Error response from daemon: unable to find user appuser: no matching entries in passwd file",
+    "exit": 1
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: appuser\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "080b0fe56978",
+    "state": {
+     "Error": "unable to find user appuser: no matching entries in passwd file",
+     "ExitCode": 128,
+     "Status": "created"
+    },
+    "user": "appuser"
+   },
+   "probe": {}
+  },
+  "userNameCreate": {
+   "action": "create",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "appuser"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: appuser\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "206544a7355b",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "created"
+    },
+    "user": "appuser"
+   }
+  },
+  "userNumeric": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "2d1637f5124f",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "userNumericGroup": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "1000:1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000:1000\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "a7eff53edf2c",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000:1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  },
+  "userReadOnly": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true,
+     "user": "1000"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n    read_only: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "d508a978a045",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "fail",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "fail",
+    "uid": "1000"
+   }
+  },
+  "userRootName": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "root"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: root\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "0fffca233302",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "root"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "00000000a80425fb",
+    "CapPrm": "00000000a80425fb",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "ok",
+    "dacOverride": "ok",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "ok",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "ok",
+    "memK": "2007628",
+    "name": "root",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "ok",
+    "runWrite": "ok",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "0"
+   }
+  },
+  "userUnknownUid": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "4321"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"4321\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "a01f5fc877d4",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "4321"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "0",
+    "groups": "0",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "id: cannot find name for user ID 4321",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "4321"
+   }
+  },
+  "userUnknownUidGroup": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "4321:4321"
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"4321:4321\"\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "3707a032ad4b",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "4321:4321"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "4321",
+    "groups": "4321",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "id: cannot find name for user ID 4321",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "4321"
+   }
+  },
+  "userVolume": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "user": "1000",
+     "volumes": [
+      {
+       "source": "data",
+       "target": "/data",
+       "type": "volume",
+       "volume": {}
+      }
+     ]
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"\\necho \\\"uid=$$(id -u)\\\"; echo \\\"gid=$$(id -g)\\\"; echo \\\"groups=$$(id -G | tr ' ' ,)\\\"; echo \\\"name=$$(id -un 2>&1 | head -1)\\\"\\ngrep -E '^(CapEff|CapBnd|CapPrm|NoNewPrivs|Seccomp):' /proc/self/status | tr -d '\\\\t' | sed 's/:/=/'\\nt() { if sh -c \\\"$$2\\\" >/dev/null 2>&1; then echo \\\"$$1=ok\\\"; else echo \\\"$$1=fail\\\"; fi; }\\nt rootWrite 'touch /probe-root'\\nt etcWrite 'touch /etc/probe'\\nt tmpWrite 'touch /tmp/probe'\\nt shmWrite 'touch /dev/shm/probe'\\nt runWrite 'touch /run/probe'\\nt hostsWrite 'echo \\\"# probe\\\" >> /etc/hosts'\\nt dataWrite 'touch /data/probe'\\nt bind80 'perl -MSocket -e \\\"socket(S,PF_INET,SOCK_STREAM,0) or die; bind(S, sockaddr_in(80, INADDR_ANY)) or die\\\"'\\nt chown 'touch /dev/shm/c && chown 1:1 /dev/shm/c'\\nt dacOverride 'touch /dev/shm/d && chmod 000 /dev/shm/d && echo x > /dev/shm/d'\\nt tmpExec 'cp /bin/true /tmp/probe-true && /tmp/probe-true'\\necho \\\"tmpMode=$$(stat -c %a /tmp 2>/dev/null)\\\"; echo \\\"tmpType=$$(stat -f -c %T /tmp 2>/dev/null)\\\"\\necho \\\"tmpSizeK=$$(df -k /tmp | tail -1 | awk '{print $$2}')\\\"; echo \\\"shmSizeK=$$(df -k /dev/shm | tail -1 | awk '{print $$2}')\\\"\\necho \\\"memK=$$(awk '/MemTotal/ {print $$2}' /proc/meminfo)\\\"; echo \\\"devCount=$$(ls /dev | wc -l)\\\"\\necho \\\"sysMount=$$(grep ' /sys ' /proc/mounts | awk '{print $$4}' | cut -d, -f1)\\\"\\necho \\\"portStart=$$(cat /proc/sys/net/ipv4/ip_unprivileged_port_start)\\\"\\necho \\\"dataOwner=$$(stat -c %u:%g /data 2>/dev/null)\\\"; echo \\\"probe=done\\\"\\n\"]\n    user: \"1000\"\n    volumes:\n      - data:/data\nvolumes:\n  data: {}\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": false,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "d01a57138ef3",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": "1000"
+   },
+   "probe": {
+    "CapBnd": "00000000a80425fb",
+    "CapEff": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "NoNewPrivs": "0",
+    "Seccomp": "2",
+    "bind80": "ok",
+    "chown": "fail",
+    "dacOverride": "fail",
+    "dataOwner": "0:0",
+    "dataWrite": "fail",
+    "devCount": "15",
+    "etcWrite": "fail",
+    "gid": "1000",
+    "groups": "1000,4,20,24,25,27,29,30,44,46",
+    "hostsWrite": "fail",
+    "memK": "2007628",
+    "name": "ubuntu",
+    "portStart": "0",
+    "probe": "done",
+    "rootWrite": "fail",
+    "runWrite": "fail",
+    "shmSizeK": "65536",
+    "shmWrite": "ok",
+    "sysMount": "ro",
+    "tmpExec": "ok",
+    "tmpMode": "1777",
+    "tmpSizeK": "100476656",
+    "tmpType": "overlayfs",
+    "tmpWrite": "ok",
+    "uid": "1000"
+   }
+  }
+ },
+ "compose": "2.32.4",
+ "engine": "27.4.0"
+}

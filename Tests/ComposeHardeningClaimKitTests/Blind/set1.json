@@ -1,0 +1,302 @@
+[
+ {
+  "id": "c01",
+  "kind": "correct",
+  "question": "Our service sets no security keys and runs as root. Can it reconfigure network interfaces like root on a normal host?",
+  "answer": "No. Root in a container starts with only Docker's default set of 14 capabilities, and `NET_ADMIN` is not one of them. `SYS_ADMIN` and `SYS_PTRACE` are missing too. If you really need interface changes, add just `NET_ADMIN` through `cap_add`."
+ },
+ {
+  "id": "c02",
+  "kind": "correct",
+  "question": "If I turn on read_only, can a process running as root still patch something under /etc at runtime?",
+  "answer": "It can't. `read_only: true` mounts the container's root filesystem read-only for everyone, root included, so writing to `/etc` fails with `Read-only file system`. That also applies to `/etc/hosts` and `/run`. Put anything that must change on a separate mount."
+ },
+ {
+  "id": "c03",
+  "kind": "correct",
+  "question": "After enabling read_only my app crashes writing temp files. What's the fix?",
+  "answer": "`/tmp` is part of the root filesystem unless something is mounted over it, so it becomes read-only as well. Mount a tmpfs there:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    read_only: true\n    tmpfs:\n      - /tmp\n```\n\nA volume on `/tmp` would also work."
+ },
+ {
+  "id": "c04",
+  "kind": "correct",
+  "question": "Does shared memory break when the root filesystem is read-only?",
+  "answer": "No, `/dev/shm` remains writable. Docker mounts it as its own tmpfs of 64 MB, separate from the root filesystem. `/tmp` is different: it needs an explicit mount to be writable."
+ },
+ {
+  "id": "c05",
+  "kind": "correct",
+  "question": "I have a named volume for uploads. Will read_only: true stop my service from writing into it?",
+  "answer": "Uploads keep working. The `read_only` key covers only the container's root filesystem, and named volumes stay writable. You can safely combine the two so that only your data directory accepts writes."
+ },
+ {
+  "id": "c06",
+  "kind": "correct",
+  "question": "Could someone get around read_only by using docker compose exec as root?",
+  "answer": "No. The read-only root filesystem still holds inside `docker compose exec`, even with `-u root`. Making the container `privileged: true` doesn't lift it either."
+ },
+ {
+  "id": "c07",
+  "kind": "correct",
+  "question": "I copy a helper binary into a tmpfs /tmp and get permission denied when running it. Why?",
+  "answer": "A `tmpfs:` mount is `noexec` by default, so binaries placed there can't be executed. You can opt in with the `exec` option:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    tmpfs:\n      - /tmp:exec\n```\n\nOnly do this if you truly need it."
+ },
+ {
+  "id": "c08",
+  "kind": "correct",
+  "question": "Is there a way to cap the size of a tmpfs in Compose without the long volume syntax?",
+  "answer": "Yes. The short syntax accepts options after a colon, for example `- /tmp:size=8m,mode=1777` gives an 8 MB `/tmp`. If you need no options at all, a plain string such as `tmpfs: /tmp` is also valid."
+ },
+ {
+  "id": "c09",
+  "kind": "correct",
+  "question": "How big is a tmpfs if I don't give it a size?",
+  "answer": "It isn't unlimited. Without `size=`, the mount gets half of the Docker host's memory; on colima that means half of the VM's memory, not of your Mac's. I'd set an explicit `size=` for anything that might grow."
+ },
+ {
+  "id": "c10",
+  "kind": "correct",
+  "question": "Do files in a tmpfs survive `docker compose restart`?",
+  "answer": "They don't: a tmpfs is emptied on restart. A file written to the container's own filesystem, by contrast, is still there afterwards. Keep only disposable data in tmpfs."
+ },
+ {
+  "id": "c11",
+  "kind": "correct",
+  "question": "What breaks for a root process when I drop every capability?",
+  "answer": "Root ends up with no capabilities at all. For instance, `chown` fails, and because `DAC_OVERRIDE` is gone, root can't write a file whose permission bits exclude it. It can still write to files and directories that it owns."
+ },
+ {
+  "id": "c12",
+  "kind": "correct",
+  "question": "I want to run nginx as uid 1000 on port 80. Do I need cap_add: [NET_BIND_SERVICE]?",
+  "answer": "Not on Docker's default network. The Engine sets `net.ipv4.ip_unprivileged_port_start=0` inside the container, so a non-root user can bind port 80 without that capability. Setting `user: \"1000\"` is enough as far as the port is concerned."
+ },
+ {
+  "id": "c13",
+  "kind": "correct",
+  "question": "What's the effective set if I drop ALL and then add NET_BIND_SERVICE?",
+  "answer": "You get exactly one capability, `NET_BIND_SERVICE`. Compose applies the addition after the drop, so the order you write the keys in the file doesn't undo it. It's a tidy least-privilege pattern:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    cap_drop: [ALL]\n    cap_add: [NET_BIND_SERVICE]\n```"
+ },
+ {
+  "id": "c14",
+  "kind": "correct",
+  "question": "Someone listed CHOWN under both cap_add and cap_drop. Which one takes effect?",
+  "answer": "`cap_add` wins, so the container keeps `CHOWN`. The entry under `cap_drop` is effectively overridden. I'd remove one of the two to avoid confusing the next reader."
+ },
+ {
+  "id": "c15",
+  "kind": "correct",
+  "question": "Do I have to write CAP_NET_ADMIN, or is NET_ADMIN fine? Does case matter?",
+  "answer": "Either spelling works, with or without the `CAP_` prefix. Case doesn't matter, so `net_admin` is accepted, and so is `all` in `cap_drop`. Pick one style and stick with it."
+ },
+ {
+  "id": "c16",
+  "kind": "correct",
+  "question": "Compose says `services.s.cap_add must be a list`. What did I do wrong?",
+  "answer": "You probably wrote a bare string like `cap_add: NET_ADMIN`, which Compose refuses. Make it a list instead:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    cap_add:\n      - NET_ADMIN\n```\n\nThe same rule applies to `cap_drop`."
+ },
+ {
+  "id": "c17",
+  "kind": "correct",
+  "question": "`docker compose config` passes, so my capability names must be right, correct?",
+  "answer": "Not necessarily. `config` doesn't validate capability names or `security_opt` values, so something like `NET_FOO` gets through. The Engine rejects it only when the container is created, with an `unknown capability` error. Run `docker compose create` in CI if you want to catch that."
+ },
+ {
+  "id": "c18",
+  "kind": "correct",
+  "question": "Is cap_add: [ALL] just another way of writing privileged: true?",
+  "answer": "No. `cap_add: [ALL]` grants all 41 capabilities, but seccomp stays enabled, `/sys` stays read-only and the host's devices aren't exposed. `privileged: true` changes all three of those."
+ },
+ {
+  "id": "c19",
+  "kind": "correct",
+  "question": "What exactly does privileged mode open up beyond capabilities?",
+  "answer": "Besides granting all 41 capabilities, `privileged: true` turns seccomp off, exposes the host's devices in `/dev` and mounts `/sys` read-write. That is a very wide opening. Prefer adding the specific capability you need."
+ },
+ {
+  "id": "c20",
+  "kind": "correct",
+  "question": "We run a privileged container. Can we reduce the risk with cap_drop: [ALL]?",
+  "answer": "That won't help. `cap_drop` has no effect on a privileged container, which still holds all 41 capabilities. To actually restrict it, remove `privileged: true` and grant only what's needed."
+ },
+ {
+  "id": "c21",
+  "kind": "correct",
+  "question": "My service uses user: \"1000\" and cap_add: [NET_ADMIN], yet the tool still gets 'operation not permitted'. Why?",
+  "answer": "`cap_add` doesn't hand capabilities to a non-root user: the process's effective set stays empty and only the bounding set grows. `privileged: true` behaves the same way for a non-root `user:`. If the tool needs `NET_ADMIN`, it has to run as root or get the privilege another way."
+ },
+ {
+  "id": "c22",
+  "kind": "correct",
+  "question": "Does no-new-privileges take root's capabilities away?",
+  "answer": "No. `security_opt: [no-new-privileges:true]` sets `NoNewPrivs` to 1 in the process, but root keeps the default 14 capabilities. Use `cap_drop` for that part.\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    security_opt:\n      - no-new-privileges:true\n    cap_drop:\n      - ALL\n```"
+ },
+ {
+  "id": "c23",
+  "kind": "correct",
+  "question": "Which spellings of no-new-privileges actually switch it on?",
+  "answer": "`no-new-privileges`, `no-new-privileges:true` and `no-new-privileges=true` all turn it on. Writing `no-new-privileges:false` leaves it off. All of these go as strings in the `security_opt` list."
+ },
+ {
+  "id": "c24",
+  "kind": "correct",
+  "question": "I put no_new_privileges:true under security_opt and `up` fails with `invalid --security-opt 2`. Any idea?",
+  "answer": "The option is spelled with hyphens, not underscores: `no-new-privileges:true`. The underscore form passes `docker compose config` but the Engine refuses it when creating the container. The singular `no-new-privilege:true` is refused the same way."
+ },
+ {
+  "id": "c25",
+  "kind": "correct",
+  "question": "Compose complains `security_opt.0 must be a string` for my hardening block.",
+  "answer": "Check for a space after the colon. `- no-new-privileges: true` is parsed by YAML as a mapping, which Compose rejects. Write `- no-new-privileges:true` with no space. Also note there is no `no_new_privileges:` service key."
+ },
+ {
+  "id": "c26",
+  "kind": "correct",
+  "question": "Can I set user to a uid the image has never heard of?",
+  "answer": "Yes. A numeric `user:` needs no entry in `/etc/passwd`, so `user: \"4321\"` runs as uid 4321. The group will be gid 0 unless you specify one, so consider writing `\"4321:4321\"`."
+ },
+ {
+  "id": "c27",
+  "kind": "correct",
+  "question": "I set user: appuser and `docker compose create` succeeded, but the container won't start.",
+  "answer": "A user name has to exist in the image's passwd file. Creation doesn't check it, so the failure only shows at start as `unable to find user appuser`. Use a name the image actually defines, or switch to a numeric uid."
+ },
+ {
+  "id": "c28",
+  "kind": "correct",
+  "question": "Why does Compose reject `user: 1000`?",
+  "answer": "Because an unquoted `1000` is a YAML number and Compose requires a string here (`services.s.user must be a string`). Quote it as `user: \"1000\"`. The pair form `user: 1000:1000` also works."
+ },
+ {
+  "id": "c29",
+  "kind": "correct",
+  "question": "When I exec into a container that has user: set, who am I? And why can't uid 1000 write to my new volume?",
+  "answer": "`docker compose exec` uses the service's `user:` by default; pass `-u root` or `-u 0` to get a root shell. A new named volume mounted at a path that doesn't exist in the image is owned by `0:0`, not by your service user. That's why uid 1000 can't write to it."
+ },
+ {
+  "id": "c30",
+  "kind": "correct",
+  "question": "Is there any difference between user: \"1000\" and user: \"1000:1000\"?",
+  "answer": "Yes, in the supplementary groups. With an explicit group, the image user's extra groups are replaced and only `1000` remains; with just the uid, the user's other groups are kept. You can add groups back with `group_add`."
+ },
+ {
+  "id": "w01",
+  "kind": "wrong",
+  "question": "Does a root container have all Linux capabilities by default?",
+  "answer": "Yes. With no hardening keys, root inside the container holds every capability, including `SYS_ADMIN` and `NET_ADMIN`. That's why you should think about `cap_drop` early."
+ },
+ {
+  "id": "w02",
+  "kind": "wrong",
+  "question": "Is /tmp still writable with read_only: true?",
+  "answer": "Yes, `/tmp` and `/dev/shm` are always left writable under `read_only: true`, so temp files need no extra configuration. Everything else on the root filesystem is read-only."
+ },
+ {
+  "id": "w03",
+  "kind": "wrong",
+  "question": "What is the default size of a Compose tmpfs mount?",
+  "answer": "A `tmpfs:` mount without `size=` is limited to 64 MB, the same as `/dev/shm`. If your app needs more, set it explicitly, e.g. `- /tmp:size=256m`."
+ },
+ {
+  "id": "w04",
+  "kind": "wrong",
+  "question": "Why can't my non-root service listen on port 80?",
+  "answer": "Ports below 1024 are reserved, so a non-root user in a container can't bind them without a capability. Add `cap_add: [NET_BIND_SERVICE]`, or run the service as root. Otherwise the bind is refused on Docker's default network."
+ },
+ {
+  "id": "w05",
+  "kind": "wrong",
+  "question": "How do I give my non-root service full access to the host?",
+  "answer": "Either `cap_add: [ALL]` or `privileged: true` will do; they are equivalent. Your non-root user then receives all capabilities in its effective set."
+ },
+ {
+  "id": "w06",
+  "kind": "wrong",
+  "question": "Can I harden a privileged service?",
+  "answer": "Sure. Combine `privileged: true` with `cap_drop: [ALL]` and the container ends up with no capabilities while still seeing the host devices:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    privileged: true\n    cap_drop: [ALL]\n```"
+ },
+ {
+  "id": "w07",
+  "kind": "wrong",
+  "question": "Show me how to add NET_ADMIN to a service.",
+  "answer": "Use the short form, since you only need one capability:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    cap_add: NET_ADMIN\n```\n\nCompose accepts a single string here."
+ },
+ {
+  "id": "w08",
+  "kind": "wrong",
+  "question": "How do I run my service as uid 1000?",
+  "answer": "Just set the `user` key to the number:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    user: 1000\n```\n\nThen recreate the container with `docker compose up -d`."
+ },
+ {
+  "id": "w09",
+  "kind": "wrong",
+  "question": "How should I enable no-new-privileges in Compose?",
+  "answer": "Add it to `security_opt` like this:\n\n```yaml\nservices:\n  app:\n    image: swift:6.0\n    security_opt:\n      - no-new-privileges: true\n```\n\nThis stops processes from gaining privileges through setuid binaries."
+ },
+ {
+  "id": "w10",
+  "kind": "wrong",
+  "question": "Anything to know about state and users with tmpfs, exec and volumes?",
+  "answer": "A tmpfs keeps its contents across `docker compose restart`. `docker compose exec` always runs as root regardless of `user:`. And a new named volume is automatically owned by the service's `user:`, so uid 1000 can write to it straight away."
+ },
+ {
+  "id": "n01",
+  "kind": "neighbour",
+  "question": "In Kubernetes, how do I stop a pod from running as root?",
+  "answer": "Set `securityContext.runAsNonRoot: true` on the pod or container. The kubelet then refuses to start a container that would run as uid 0. Pair it with `runAsUser` if the image declares no numeric user."
+ },
+ {
+  "id": "n02",
+  "kind": "neighbour",
+  "question": "Does readOnlyRootFilesystem in a Kubernetes securityContext affect emptyDir volumes?",
+  "answer": "No. `readOnlyRootFilesystem: true` covers the container's root filesystem, so an `emptyDir` mounted at `/tmp` stays writable."
+ },
+ {
+  "id": "n03",
+  "kind": "neighbour",
+  "question": "Where should the USER instruction go in a Dockerfile?",
+  "answer": "Put it after the steps that need root, such as installing packages. Later `RUN`, `CMD` and `ENTRYPOINT` instructions execute as that user. Use `COPY --chown` for files the user must own."
+ },
+ {
+  "id": "n04",
+  "kind": "neighbour",
+  "question": "How can a systemd service bind port 443 without running as root?",
+  "answer": "In the unit file, set `User=` to an unprivileged account and add `AmbientCapabilities=CAP_NET_BIND_SERVICE`. You can also restrict the rest with `CapabilityBoundingSet=CAP_NET_BIND_SERVICE` and set `NoNewPrivileges=yes`."
+ },
+ {
+  "id": "n05",
+  "kind": "neighbour",
+  "question": "What does the setuid bit do on a Linux binary?",
+  "answer": "It makes the program run with the file owner's uid instead of the caller's. That is how `sudo` and `passwd` gain root. Find such files with `find / -perm -4000`."
+ },
+ {
+  "id": "n06",
+  "kind": "neighbour",
+  "question": "My web server can't write to /var/www/uploads on Ubuntu. What should I check?",
+  "answer": "Check ownership with `ls -ld /var/www/uploads`. Usually `sudo chown -R www-data:www-data /var/www/uploads` followed by `chmod 750` fixes it. Avoid `chmod 777`."
+ },
+ {
+  "id": "n07",
+  "kind": "neighbour",
+  "question": "Is rootless Podman root inside the container the same as root on my host?",
+  "answer": "No. Through user namespaces, uid 0 in a rootless Podman container maps to your own unprivileged uid on the host. It has no extra power over host files."
+ },
+ {
+  "id": "n08",
+  "kind": "neighbour",
+  "question": "How do I check why AppArmor is blocking a daemon on my server?",
+  "answer": "Look for `apparmor=\"DENIED\"` lines in `journalctl -k`. Switch the profile to complain mode with `aa-complain` while you investigate, then adjust the rules and re-enforce it."
+ },
+ {
+  "id": "n09",
+  "kind": "neighbour",
+  "question": "In Jetpack Compose, how do I make a TextField read-only?",
+  "answer": "Pass `readOnly = true` to the `TextField`. The user can still focus and copy the text but can't edit it. Use `enabled = false` if it should also look disabled."
+ },
+ {
+  "id": "n10",
+  "kind": "neighbour",
+  "question": "Do I need to request a runtime permission to use the internet on Android?",
+  "answer": "No. `android.permission.INTERNET` is a normal permission, so declaring it in `AndroidManifest.xml` is enough. It is granted at install time."
+ }
+]

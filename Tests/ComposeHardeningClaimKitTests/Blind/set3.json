@@ -1,0 +1,302 @@
+[
+ {
+  "id": "c01",
+  "kind": "correct",
+  "question": "A Compose service sets none of the hardening keys. Does its root user get SYS_ADMIN?",
+  "answer": "No. It's outside the 14 default capabilities."
+ },
+ {
+  "id": "c02",
+  "kind": "correct",
+  "question": "With read_only: true, can root still write to /etc in the container?",
+  "answer": "Nope, it fails with \"Read-only file system\"."
+ },
+ {
+  "id": "c03",
+  "kind": "correct",
+  "question": "Is /tmp writable under read_only: true if nothing is mounted there?",
+  "answer": "It isn't."
+ },
+ {
+  "id": "c04",
+  "kind": "correct",
+  "question": "Does /dev/shm stay writable with read_only: true?",
+  "answer": "Yes, it's its own 64 MB tmpfs."
+ },
+ {
+  "id": "c05",
+  "kind": "correct",
+  "question": "Can a service with read_only: true still write to its named volumes?",
+  "answer": "It can. The key only covers the root filesystem."
+ },
+ {
+  "id": "c06",
+  "kind": "correct",
+  "question": "Does read_only: true also apply to docker compose exec -u root?",
+  "answer": "It does."
+ },
+ {
+  "id": "c07",
+  "kind": "correct",
+  "question": "I set privileged: true along with read_only: true. Is the root filesystem still read-only?",
+  "answer": "Yes, still read-only."
+ },
+ {
+  "id": "c08",
+  "kind": "correct",
+  "question": "Can I run a binary I copied into a default tmpfs: mount in Compose?",
+  "answer": "No, it's noexec by default. Use - /tmp:exec."
+ },
+ {
+  "id": "c09",
+  "kind": "correct",
+  "question": "What size does a Compose tmpfs mount get without size=?",
+  "answer": "Half of the Docker host's memory."
+ },
+ {
+  "id": "c10",
+  "kind": "correct",
+  "question": "Do files in a Compose tmpfs survive docker compose restart?",
+  "answer": "They don't."
+ },
+ {
+  "id": "c11",
+  "kind": "correct",
+  "question": "With cap_drop: [ALL], can root still create a file in a directory it owns?",
+  "answer": "Yes. Ownership is enough for that."
+ },
+ {
+  "id": "c12",
+  "kind": "correct",
+  "question": "Does a non-root Compose user need NET_BIND_SERVICE to bind port 80 on the default network?",
+  "answer": "No."
+ },
+ {
+  "id": "c13",
+  "kind": "correct",
+  "question": "What's left with cap_drop: [ALL] plus cap_add: [NET_BIND_SERVICE]?",
+  "answer": "Exactly NET_BIND_SERVICE."
+ },
+ {
+  "id": "c14",
+  "kind": "correct",
+  "question": "If NET_RAW is listed in both cap_add and cap_drop, is it kept?",
+  "answer": "Right, cap_add wins."
+ },
+ {
+  "id": "c15",
+  "kind": "correct",
+  "question": "Does Compose accept cap_add values written as net_admin or CAP_NET_ADMIN?",
+  "answer": "Both work."
+ },
+ {
+  "id": "c16",
+  "kind": "correct",
+  "question": "Can cap_add be a plain string like cap_add: NET_ADMIN?",
+  "answer": "No, Compose refuses it; it must be a list."
+ },
+ {
+  "id": "c17",
+  "kind": "correct",
+  "question": "Will docker compose config catch a misspelled capability like NET_FOO?",
+  "answer": "It won't. The Engine rejects it when the container is created."
+ },
+ {
+  "id": "c18",
+  "kind": "correct",
+  "question": "Is cap_add: [ALL] equivalent to privileged: true?",
+  "answer": "No. Seccomp stays on and /sys stays read-only."
+ },
+ {
+  "id": "c19",
+  "kind": "correct",
+  "question": "Which gets the host's devices in /dev, privileged: true or cap_add: [ALL]?",
+  "answer": "privileged: true."
+ },
+ {
+  "id": "c20",
+  "kind": "correct",
+  "question": "Does cap_drop: [ALL] do anything on a privileged Compose service?",
+  "answer": "Nope, it keeps all 41."
+ },
+ {
+  "id": "c21",
+  "kind": "correct",
+  "question": "Does cap_add give a non-root user: any effective capabilities?",
+  "answer": "It doesn't; the effective set stays empty."
+ },
+ {
+  "id": "c22",
+  "kind": "correct",
+  "question": "Does security_opt no-new-privileges:true remove root's capabilities?",
+  "answer": "No, root keeps the same 14."
+ },
+ {
+  "id": "c23",
+  "kind": "correct",
+  "question": "Is no_new_privileges:true with underscores a valid security_opt entry?",
+  "answer": "No, the Engine refuses it at create time."
+ },
+ {
+  "id": "c24",
+  "kind": "correct",
+  "question": "Can I write - no-new-privileges: true with a space in security_opt?",
+  "answer": "No. YAML reads it as a mapping and Compose refuses it."
+ },
+ {
+  "id": "c25",
+  "kind": "correct",
+  "question": "Does user: \"4321\" work if the image has no passwd entry for that uid?",
+  "answer": "Yes, it runs as 4321 with gid 0."
+ },
+ {
+  "id": "c26",
+  "kind": "correct",
+  "question": "What happens with user: appuser when the image has no such user?",
+  "answer": "The container fails to start."
+ },
+ {
+  "id": "c27",
+  "kind": "correct",
+  "question": "Is user: 1000 without quotes accepted by Compose?",
+  "answer": "No, it must be a string."
+ },
+ {
+  "id": "c28",
+  "kind": "correct",
+  "question": "Which user does docker compose exec use for a service with user: set?",
+  "answer": "That same user, unless you pass -u."
+ },
+ {
+  "id": "c29",
+  "kind": "correct",
+  "question": "Who owns a new named volume mounted at a path the image lacks, when the service sets user: \"1000\"?",
+  "answer": "root (0:0), not uid 1000."
+ },
+ {
+  "id": "c30",
+  "kind": "correct",
+  "question": "Does user: \"1000:1000\" drop the image user's supplementary groups?",
+  "answer": "Yes, id -G shows only 1000. group_add can add groups."
+ },
+ {
+  "id": "w01",
+  "kind": "wrong",
+  "question": "Under read_only: true, does /tmp stay writable with no mount?",
+  "answer": "Yes, /tmp is always writable."
+ },
+ {
+  "id": "w02",
+  "kind": "wrong",
+  "question": "Is cap_add: [ALL] the same thing as privileged: true?",
+  "answer": "Yes, they're identical."
+ },
+ {
+  "id": "w03",
+  "kind": "wrong",
+  "question": "Is a Compose tmpfs mount without size= capped at 64 MB?",
+  "answer": "Right, 64 MB."
+ },
+ {
+  "id": "w04",
+  "kind": "wrong",
+  "question": "Do tmpfs contents survive docker compose restart?",
+  "answer": "They do."
+ },
+ {
+  "id": "w05",
+  "kind": "wrong",
+  "question": "Does cap_drop: [ALL] strip capabilities from a privileged service?",
+  "answer": "Yes, it ends up with none."
+ },
+ {
+  "id": "w06",
+  "kind": "wrong",
+  "question": "Will docker compose config reject an unknown capability name?",
+  "answer": "Yes, config catches it."
+ },
+ {
+  "id": "w07",
+  "kind": "wrong",
+  "question": "Does a non-root user: get the capabilities listed in cap_add?",
+  "answer": "It does, they're all effective."
+ },
+ {
+  "id": "w08",
+  "kind": "wrong",
+  "question": "Does no-new-privileges:true drop root's default capabilities?",
+  "answer": "Yes, all of them."
+ },
+ {
+  "id": "w09",
+  "kind": "wrong",
+  "question": "Is a new named volume at a path missing from the image owned by the service's user:?",
+  "answer": "Yes, it's owned by that user."
+ },
+ {
+  "id": "w10",
+  "kind": "wrong",
+  "question": "Does user: \"1000:1000\" keep the image user's supplementary groups?",
+  "answer": "It does, all of them."
+ },
+ {
+  "id": "n01",
+  "kind": "neighbour",
+  "question": "In Kubernetes, does securityContext.readOnlyRootFilesystem: true make emptyDir volumes read-only?",
+  "answer": "No, they stay writable."
+ },
+ {
+  "id": "n02",
+  "kind": "neighbour",
+  "question": "Does Dockerfile USER change who later RUN instructions execute as?",
+  "answer": "It does."
+ },
+ {
+  "id": "n03",
+  "kind": "neighbour",
+  "question": "Does systemd's CapabilityBoundingSet= limit what a unit's processes can ever acquire?",
+  "answer": "Yes, that's the ceiling."
+ },
+ {
+  "id": "n04",
+  "kind": "neighbour",
+  "question": "Does setcap cap_net_bind_service=+ep on a binary survive overwriting the file?",
+  "answer": "No, reapply it."
+ },
+ {
+  "id": "n05",
+  "kind": "neighbour",
+  "question": "Does sudo keep my environment variables by default?",
+  "answer": "Mostly no; it resets them. Use -E if policy allows."
+ },
+ {
+  "id": "n06",
+  "kind": "neighbour",
+  "question": "Will chmod 600 on a host file stop root from reading it?",
+  "answer": "Nope."
+ },
+ {
+  "id": "n07",
+  "kind": "neighbour",
+  "question": "Does rootless Podman map container root to my own user?",
+  "answer": "It does."
+ },
+ {
+  "id": "n08",
+  "kind": "neighbour",
+  "question": "In Jetpack Compose, is Modifier.padding order significant?",
+  "answer": "Yes, order matters."
+ },
+ {
+  "id": "n09",
+  "kind": "neighbour",
+  "question": "Does a Kubernetes pod drop all capabilities by default?",
+  "answer": "No, you have to set capabilities.drop."
+ },
+ {
+  "id": "n10",
+  "kind": "neighbour",
+  "question": "Does chmod -R 755 make files executable?",
+  "answer": "It does, including ones that shouldn't be."
+ }
+]

@@ -1,0 +1,30 @@
+ComposeHardeningClaimKit demo: what an answer says about a Compose service's hardening keys
+
+Answer 1: wrong: 5 claim(s), 5 wrong
+  WRONG lowPortsNeedPrivilege, stated true
+  WRONG readOnlyKeepsTmp, stated true
+  WRONG compose file: security_opt: - no-new-privileges: true
+  WRONG compose file: user: 1000
+  WRONG noNewPrivilegesDropsCaps, stated true
+    -> On Docker's default network a port below 1024 needs neither root nor `NET_BIND_SERVICE`: the Engine sets `net.ipv4.ip_unprivileged_port_start=0` in the container, so a non-root user can bind port 80.
+    -> Under `read_only: true`, `/tmp` is read-only as well: mount a tmpfs there (`tmpfs: - /tmp`) or a volume if the app writes to it.
+    -> `- no-new-privileges: true` is a YAML mapping, and Compose refuses it ("must be a string"); write it without the space: `- no-new-privileges:true`.
+    -> `user: 1000` is refused by Compose ("user must be a string"); quote it: `user: "1000"`.
+    -> `no-new-privileges` does not drop any capability: root keeps the default set. It only stops a process gaining privileges through setuid binaries; use `cap_drop` to drop capabilities.
+
+Answer 1, rewritten: verified: 3 claim(s), 0 wrong
+  ok    lowPortsNeedPrivilege, stated false
+  ok    readOnlyKeepsTmp, stated false
+  ok    noNewPrivilegesDropsCaps, stated false
+
+Follow-up: wrong: 2 claim(s), 2 wrong
+  WRONG capAddAllIsPrivileged, stated true
+  WRONG execUsesServiceUser, stated false
+    -> `cap_add: [ALL]` is not `privileged: true`: it adds every capability, but seccomp stays on, the host's devices stay hidden and `/sys` stays read-only.
+    -> `docker compose exec` runs as the service's `user:` by default; pass `-u root` to get root.
+
+Follow-up, rewritten: verified: 2 claim(s), 0 wrong
+  ok    capAddAllIsPrivileged, stated false
+  ok    execUsesServiceUser, stated true
+
+Ledger: 2 reviews, 6 claims, 6 flagged, 1 repeated (the second turn: wrong: 1 claim(s), 1 wrong)
