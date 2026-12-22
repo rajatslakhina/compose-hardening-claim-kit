@@ -1,5 +1,5 @@
 """Writes the README's SVGs: the architecture, the demo's real output, and the quality-gate numbers.
-Run from the package root: python3 Scripts/screenshots.py Scripts/demo-output.txt gates.json (a list of [gate, value])."""
+Run from the package root: python3 Scripts/screenshots.py Scripts/demo-output.txt Scripts/gates.json (a list of [gate, value])."""
 import sys, html
 
 FONT = "font-family=\"SFMono-Regular,Menlo,Consolas,monospace\""
