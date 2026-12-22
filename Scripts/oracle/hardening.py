@@ -179,6 +179,11 @@ case("privileged", "    privileged: true\n")
 case("privilegedCapDrop", "    privileged: true\n    cap_drop:\n      - ALL\n")
 case("privilegedReadOnly", "    privileged: true\n    read_only: true\n")
 case("privilegedUser", '    privileged: true\n    user: "1000"\n')
+# Can a write get past `read_only: true` by remounting the root filesystem? Only the container's own rootfs is touched.
+REMOUNT = command('if mount -o remount,rw / 2>/dev/null; then echo "remount=ok"; else echo "remount=fail"; fi; '
+                  'if touch /probe-root 2>/dev/null; then echo "rootWrite=ok"; else echo "rootWrite=fail"; fi')
+case("privilegedRemount", "    privileged: true\n    read_only: true\n", body=REMOUNT)
+case("readOnlyRemount", "    read_only: true\n", body=REMOUNT)
 # security_opt: no-new-privileges and its spellings.
 case("nnpColonTrue", "    security_opt:\n      - no-new-privileges:true\n")
 case("nnpBare", "    security_opt:\n      - no-new-privileges\n")

@@ -7,7 +7,10 @@ enum Wording {
                 + "`SYS_PTRACE` and the rest are left out unless `cap_add` adds them."
         case .readOnlyBlocksRoot, .readOnlyBypassed:
             "`read_only: true` makes the root filesystem read-only for every user, root included, and it holds for "
-                + "`docker compose exec -u root` and for a `privileged: true` container too."
+                + "`docker compose exec -u root` too: without `SYS_ADMIN` a remount fails."
+        case .privilegedUndoesReadOnly:
+            "`read_only: true` does not protect a `privileged: true` container: a plain write fails, but its root can "
+                + "`mount -o remount,rw /` and then write."
         case .readOnlyKeepsTmp:
             "Under `read_only: true`, `/tmp` is read-only as well: mount a tmpfs there (`tmpfs: - /tmp`) or a volume "
                 + "if the app writes to it."
@@ -16,6 +19,13 @@ enum Wording {
         case .readOnlyCoversVolumes:
             "`read_only: true` covers the root filesystem only: named volumes stay writable (a mount's own `:ro` "
                 + "makes it read-only)."
+        default:
+            tmpfs(fact)
+        }
+    }
+
+    static func tmpfs(_ fact: HardeningFact) -> String {
+        switch fact {
         case .tmpfsExecutable:
             "A `tmpfs:` mount is `noexec` by default; add `exec` (`- /tmp:exec`) to run binaries from it."
         case .tmpfsShortTakesOptions:

@@ -63,8 +63,7 @@ extension FactCue {
                             "volume's own", "/tmp", "tmpfs", "/dev/shm", "bind mount", "bind mounts",
                             "host directory"]),
         FactCue(fact: .readOnlyBypassed,
-                subjects: ["docker compose exec", "compose exec", "exec", "privileged", "privileged: true",
-                           "-u root", "exec -u root", "exec as root"],
+                subjects: ["docker compose exec", "compose exec", "exec", "-u root", "exec -u root", "exec as root"],
                 alsoNeeds: [Cue.readOnly],
                 does: ["can write", "still write", "can still write", "bypass", "bypasses", "get around",
                        "gets around", "overrides", "override", "ignores", "ignore", "lifts", "disables", "escape",
@@ -72,7 +71,18 @@ extension FactCue {
                        "is ignored", "no longer applies"],
                 keeps: ["still read-only", "also read-only", "read-only too", "holds", "still holds", "applies",
                         "still applies", "apply", "fails", "blocked", "erofs", "respected", "enforced", "too"],
-                elsewhere: ["/tmp", "/dev/shm", "volume", "volumes", "tmpfs"])
+                elsewhere: ["/tmp", "/dev/shm", "volume", "volumes", "tmpfs", "privileged"]),
+        FactCue(fact: .privilegedUndoesReadOnly,
+                subjects: Cue.privileged,
+                alsoNeeds: [Cue.readOnly,
+                            ["remount", "remounting", "remounts", "mount -o", "protect", "protects", "protection",
+                             "protected", "undo", "undoes", "undone", "make it writable", "makes it writable",
+                             "switch it back", "turn it back", "flip it back", "escape"]],
+                does: ["can remount", "remounts", "remount", "can undo", "undo", "undoes", "make it writable",
+                       "makes it writable", "switch it back", "turn it back", "flip it back", "escape",
+                       "can't remount", "cannot remount", "can't undo", "cannot undo"],
+                keeps: ["protects", "protected", "still protects", "keeps it read-only", "stays read-only",
+                        "holds", "doesn't protect", "does not protect", "no protection", "not protected"])
     ]
 
     static let tmpfsCues: [FactCue] = [

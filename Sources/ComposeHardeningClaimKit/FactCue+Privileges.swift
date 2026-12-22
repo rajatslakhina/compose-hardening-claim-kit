@@ -57,7 +57,8 @@ extension FactCue {
                         "pointless", "stays unprivileged", "still unprivileged", "still non-root", "remains non-root"],
                 elsewhere: ["port 80", "port", "ports", "bind", "binding", "listen", "1024", "no-new-privileges",
                             "nonewprivileges", "read_only", "read-only", "exec", "user: root", "as root user",
-                            "volume", "volumes"])
+                            "volume", "volumes", "file capabilities", "file capability", "if the binary",
+                            "ambient capabilities"])
     ]
 
     static let noNewPrivilegesCues: [FactCue] = [

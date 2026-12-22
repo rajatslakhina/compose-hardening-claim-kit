@@ -11,7 +11,6 @@ struct FactTests {
         ("With `read_only: true`, `/tmp` stays writable.", .readOnlyKeepsTmp),
         ("`read_only: true` also makes your named volumes read-only.", .readOnlyCoversVolumes),
         ("You can get around `read_only` with `docker compose exec -u root`.", .readOnlyBypassed),
-        ("A privileged container can write to its root filesystem even with `read_only: true`.", .readOnlyBypassed),
         ("Binaries in a tmpfs can be executed by default.", .tmpfsExecutable),
         ("The short `tmpfs:` syntax can't take options; you need the long syntax.", .tmpfsShortTakesOptions),
         ("A tmpfs without `size=` is unlimited.", .tmpfsHalfMemory),
@@ -40,7 +39,9 @@ struct FactTests {
         ("A new named volume is owned by the service's user.", .newVolumeOwnedByUser),
         ("`user: \"1000:1000\"` keeps the user's supplementary groups.", .groupReplacesSupplementary),
         ("`/dev/shm` is read-only too under `read_only: true`.", .readOnlyKeepsShm),
-        ("A user name in `user:` doesn't need to exist in the image.", .namedUserNeedsPasswd)
+        ("A user name in `user:` doesn't need to exist in the image.", .namedUserNeedsPasswd),
+        ("`read_only: true` still protects a privileged container; it can't remount the root filesystem.",
+         .privilegedUndoesReadOnly)
     ]
 
     @Test func eachWrongStatementIsReadAsItsFact() {
@@ -111,7 +112,11 @@ struct FactTests {
         "Before Docker 20.10, a non-root user could not bind port 80.",
         "Kubernetes `readOnlyRootFilesystem` works the same way as Compose's `read_only`.",
         "With `docker run --read-only`, /tmp is read-only too.",
-        "A root process loses `CHOWN` when you drop it with `cap_drop`."
+        "A root process loses `CHOWN` when you drop it with `cap_drop`.",
+        "With `cap_add`, a non-root process can use the capability if the binary has file capabilities.",
+        "A privileged container can remount `/` read-write, so `read_only: true` doesn't protect it.",
+        "`read_only: true` is no protection for a privileged container: root can run `mount -o remount,rw /`.",
+        "In a privileged container a plain write still fails with `read_only: true`."
     ]
 
     @Test func trueStatementsAreNeverFlagged() {

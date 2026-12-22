@@ -8,7 +8,7 @@ struct ParityTests {
 
     @Test func everyRefusalIsFoundAndNothingElse() throws {
         let cases = try Oracle.load()
-        #expect(cases.count == 54)
+        #expect(cases.count == 56)
         var refused = 0
         var judged = 0
         for (name, entry) in cases where !Self.imageDependent.contains(name) {
@@ -18,7 +18,7 @@ struct ParityTests {
             if failed { refused += 1 }
             #expect(problems(entry.file).isEmpty != failed, "\(name): \(problems(entry.file))")
         }
-        #expect(judged == 49)
+        #expect(judged == 51)
         #expect(refused == 10)
     }
 
@@ -49,6 +49,9 @@ struct ParityTests {
         #expect(readOnly["tmpWrite"] == "fail" && readOnly["shmWrite"] == "ok")
         #expect(try probe("readOnlyVolume")["dataWrite"] == "ok")
         #expect(try probe("privilegedReadOnly")["rootWrite"] == "fail")
+        // Fact 5: a privileged root can remount `/` read-write; without SYS_ADMIN the remount fails.
+        #expect(try probe("privilegedRemount") == ["remount": "ok", "rootWrite": "ok"])
+        #expect(try probe("readOnlyRemount") == ["remount": "fail", "rootWrite": "fail"])
         // Facts 6-8: tmpfs.
         let tmpfs = try probe("readOnlyTmpfs")
         #expect(tmpfs["tmpWrite"] == "ok" && tmpfs["tmpExec"] == "fail" && tmpfs["tmpType"] == "tmpfs")

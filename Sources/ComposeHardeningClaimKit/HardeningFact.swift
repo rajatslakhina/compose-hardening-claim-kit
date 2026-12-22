@@ -13,8 +13,10 @@ public enum HardeningFact: String, Sendable, Hashable, CaseIterable {
     case readOnlyKeepsShm
     /// `read_only: true` makes named volumes read-only too.
     case readOnlyCoversVolumes
-    /// `docker compose exec` (as root) or `privileged: true` can still write a read-only root filesystem.
+    /// `docker compose exec` (as root) can still write a read-only root filesystem.
     case readOnlyBypassed
+    /// A `privileged: true` container can undo `read_only: true` (its root can remount `/` read-write).
+    case privilegedUndoesReadOnly
     /// A `tmpfs:` mount lets binaries run from it by default.
     case tmpfsExecutable
     /// The short `tmpfs:` syntax takes options (`- /tmp:size=64m`).

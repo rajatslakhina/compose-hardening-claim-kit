@@ -22,7 +22,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "922fad346e5a",
+    "id": "79b569f3dee8",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -91,7 +91,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "5c725909d582",
+    "id": "783d20df6b59",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -165,7 +165,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "afcf5fc82971",
+    "id": "ab4ee4021313",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -234,7 +234,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "bc0bed7b3184",
+    "id": "d687f8a4a33b",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -303,7 +303,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "66f98d5149a6",
+    "id": "d1a3328462bb",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -372,7 +372,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "c71c21de35fe",
+    "id": "b2992c3d34a2",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -486,7 +486,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "bfc4d42457d5",
+    "id": "2ca8db0d8c0b",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -560,7 +560,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "8483d1e4eb03",
+    "id": "88e0cbad7f95",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -634,7 +634,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "3cb6cce88be7",
+    "id": "8abe489854ee",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -703,7 +703,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "8a975a6254dd",
+    "id": "0196d5112a94",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -772,7 +772,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "15109cb19864",
+    "id": "a36104a1f4ea",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -841,7 +841,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "2bf0be2980f4",
+    "id": "b173848aecce",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -963,7 +963,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "d61b27a0ba63",
+    "id": "dbcfaa61b250",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1032,7 +1032,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "123691c84aef",
+    "id": "534c0b8469a2",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1101,7 +1101,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "855a19beb921",
+    "id": "f44b663918af",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1170,7 +1170,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "1525c203f2a2",
+    "id": "58eff0dd3b9e",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1239,7 +1239,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "b8b1c83cc992",
+    "id": "064668c5fb4a",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1399,7 +1399,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "03c3c46d0183",
+    "id": "ff840c13fbf3",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1466,7 +1466,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "bd68d7626aae",
+    "id": "54fadb710443",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1538,7 +1538,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "44dbfeed6b37",
+    "id": "70fc136e91ed",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1606,7 +1606,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "ee68b55cfce4",
+    "id": "4ce0c8fa4572",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1647,6 +1647,46 @@
     "uid": "0"
    }
   },
+  "privilegedRemount": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "privileged": true,
+     "read_only": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"if mount -o remount,rw / 2>/dev/null; then echo \\\"remount=ok\\\"; else echo \\\"remount=fail\\\"; fi; if touch /probe-root 2>/dev/null; then echo \\\"rootWrite=ok\\\"; else echo \\\"rootWrite=fail\\\"; fi\"]\n    privileged: true\n    read_only: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": true,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": [
+      "label=disable"
+     ],
+     "Tmpfs": null
+    },
+    "id": "923306c205df",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "remount": "ok",
+    "rootWrite": "ok"
+   }
+  },
   "privilegedUser": {
    "action": "up",
    "config": {
@@ -1674,7 +1714,7 @@
      ],
      "Tmpfs": null
     },
-    "id": "2aaf82ffab76",
+    "id": "a712c3677454",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1739,7 +1779,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "8488afd87d70",
+    "id": "33f164df70bd",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1802,7 +1842,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "275bd252586a",
+    "id": "f8168ff73480",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1867,7 +1907,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "88d10d995958",
+    "id": "dba70fabd214",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -1908,6 +1948,43 @@
     "uid": "0"
    }
   },
+  "readOnlyRemount": {
+   "action": "up",
+   "config": {
+    "error": "",
+    "exit": 0,
+    "model": {
+     "read_only": true
+    }
+   },
+   "create": {
+    "error": "",
+    "exit": 0
+   },
+   "file": "services:\n  s:\n    image: swift:6.0\n    pull_policy: never\n    command: [\"sh\", \"-c\", \"if mount -o remount,rw / 2>/dev/null; then echo \\\"remount=ok\\\"; else echo \\\"remount=fail\\\"; fi; if touch /probe-root 2>/dev/null; then echo \\\"rootWrite=ok\\\"; else echo \\\"rootWrite=fail\\\"; fi\"]\n    read_only: true\n",
+   "inspect": {
+    "host": {
+     "CapAdd": null,
+     "CapDrop": null,
+     "GroupAdd": null,
+     "Privileged": false,
+     "ReadonlyRootfs": true,
+     "SecurityOpt": null,
+     "Tmpfs": null
+    },
+    "id": "b826428c7a30",
+    "state": {
+     "Error": "",
+     "ExitCode": 0,
+     "Status": "exited"
+    },
+    "user": ""
+   },
+   "probe": {
+    "remount": "fail",
+    "rootWrite": "fail"
+   }
+  },
   "readOnlyTmpfs": {
    "action": "up",
    "config": {
@@ -1937,7 +2014,7 @@
       "/tmp": ""
      }
     },
-    "id": "cfc8df70b22d",
+    "id": "03c5076085da",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2010,7 +2087,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "8ca26f7a00c8",
+    "id": "2bb6de5da2bd",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2110,7 +2187,7 @@
       "/tmp": "exec"
      }
     },
-    "id": "aa15ca10c552",
+    "id": "982c249643ba",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2180,7 +2257,7 @@
       "/tmp": "size=8m,mode=1777"
      }
     },
-    "id": "374c901e039d",
+    "id": "9458252ab9e4",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2250,7 +2327,7 @@
       "/tmp": ""
      }
     },
-    "id": "0f24c76ee38a",
+    "id": "682ecf8e7b75",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2324,7 +2401,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "9467f7569e0f",
+    "id": "65576fc5ab1f",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2396,7 +2473,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "e5490e89d358",
+    "id": "e030b1b24dd6",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2461,7 +2538,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "080b0fe56978",
+    "id": "ddd1ce785a9f",
     "state": {
      "Error": "unable to find user appuser: no matching entries in passwd file",
      "ExitCode": 128,
@@ -2495,7 +2572,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "206544a7355b",
+    "id": "584569ab8783",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2528,7 +2605,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "2d1637f5124f",
+    "id": "af6b8b795de2",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2593,7 +2670,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "a7eff53edf2c",
+    "id": "65b8adc0f3b9",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2659,7 +2736,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "d508a978a045",
+    "id": "37101e0a3aea",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2724,7 +2801,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "0fffca233302",
+    "id": "5981509ece01",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2789,7 +2866,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "a01f5fc877d4",
+    "id": "5cb6ec917fdc",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2854,7 +2931,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "3707a032ad4b",
+    "id": "f297d4a52201",
     "state": {
      "Error": "",
      "ExitCode": 0,
@@ -2927,7 +3004,7 @@
      "SecurityOpt": null,
      "Tmpfs": null
     },
-    "id": "d01a57138ef3",
+    "id": "5ca1489bfd47",
     "state": {
      "Error": "",
      "ExitCode": 0,

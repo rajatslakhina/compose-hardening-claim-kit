@@ -10,12 +10,13 @@ It is a claim checker, not a linter. A compose file without `read_only` or `cap_
 
 ## What it checks
 
-Every fact comes from `Scripts/oracle/hardening.py`, which ran 54 cases twice on 2026-12-22 (Compose 2.32.4, Engine 27.4.0 on colima). Each case writes a fresh project, runs `docker compose config`, then `up -d` or `create`, and reads back a probe the service ran inside the container: uid, gid and groups, `CapEff`, `NoNewPrivs`, seccomp mode, which paths it could write, whether it could bind port 80, and what `/tmp` and `/dev/shm` were. `Scripts/oracle/FACTS.md` lists all 28 measured facts with their cases; the kit reads 31 claims from them.
+Every fact comes from `Scripts/oracle/hardening.py`, which ran 56 cases on 2026-12-22 (Compose 2.32.4, Engine 27.4.0 on colima). It ran three times: every case that ran more than once gave the same result each time (`FACTS.md` says which ran how often). Each case writes a fresh project, runs `docker compose config`, then `up -d` or `create`, and reads back a probe the service ran inside the container: uid, gid and groups, `CapEff`, `NoNewPrivs`, seccomp mode, which paths it could write, whether it could bind port 80, and what `/tmp` and `/dev/shm` were. `Scripts/oracle/FACTS.md` lists all 28 measured facts with their cases; the kit reads 32 kinds of claim from them.
 
 | A claim like this | What was measured |
 |---|---|
 | Root in a container has every capability (or `NET_ADMIN`) by default | 14 capabilities; `NET_ADMIN`, `SYS_ADMIN`, `SYS_PTRACE` are not among them |
-| `read_only: true` doesn't stop root | Writes to `/`, `/etc`, `/run` and `/etc/hosts` fail for root too, in `docker compose exec -u root` and in a privileged container |
+| `read_only: true` doesn't stop root | Writes to `/`, `/etc`, `/run` and `/etc/hosts` fail for root too, also in `docker compose exec -u root` (a remount fails without `SYS_ADMIN`) |
+| `read_only: true` still protects a privileged container | It does not: a plain write fails, but root can `mount -o remount,rw /` and then write |
 | `/tmp` stays writable under `read_only: true` | It does not; `/dev/shm` does (its own 64 MB tmpfs); named volumes stay writable |
 | Binaries run from a tmpfs | A `tmpfs:` mount is `noexec` unless you add `exec` |
 | A tmpfs without `size=` is unlimited, or 64 MB | It got half of the host's memory |
@@ -98,20 +99,21 @@ Measured on 2026-12-22 with Swift 6.4.4 and SwiftLint 0.63.2:
 
 - `swift build --build-tests`: 0 warnings, 0 errors.
 - `swift test --enable-code-coverage`: 39 tests in 11 suites, 0 failures.
-- `llvm-cov report`: 100.00% of lines (1102) and functions on all 17 library files with code, 99.83% of regions.
+- `llvm-cov report`: 100.00% of lines (1119) and functions on all 17 library files with code, 99.84% of regions.
 - `swiftlint lint --strict`: 0 violations in 24 files.
-- **Parity** (`ParityTests`): of the 49 oracle files the kit can judge, it finds problems in exactly the 10 that Compose or the Engine refused, and in none of the 39 accepted. Two cases (a user name the image lacks) depend on the image and are left out.
+- **Parity** (`ParityTests`): of the 51 oracle files the kit can judge, it finds problems in exactly the 10 that Compose or the Engine refused, and in none of the 41 accepted. Two cases (a user name the image lacks) depend on the image and are left out.
 - **Blind sets**, each written by an agent that saw only `FACTS.md`, frozen with md5 before measurement (`BlindTests` pins the released tree's numbers):
   - set 1 was the tuning set: 0 of 30 correct flagged, 9 of 10 wrong caught, 0 of 10 neighbours read.
   - set 2 and set 3 (terse), measured once on the first release candidate: 1 of 30 correct flagged, 8 of 10 caught; 2 flagged, 5 caught; 0 neighbours read in both. Fixed after (on the released tree: 0 flagged and 10 of 10 caught in each).
-  - set 4 (mixed styles), measured once on the second candidate: 3 flagged, 4 caught, 0 read. Fixed after (on the released tree: 0 flagged, 8 caught).
-  - **set 5, written after those fixes and measured once: 0 of 30 correct flagged, 7 of 10 wrong caught, 0 of 10 neighbours read.** One reader change followed (a narrower `docker compose config` cue, from the cross-kit check) and left set 5 as it was. These are the release's unseen-answer figures.
-- **Plain talk and the other side of each fact** (`FactTests`, `ReplyTests`): 59 true statements and 30 true short replies, none flagged; 36 wrong statements, each read as its fact; 17 of 20 wrong short replies caught.
-- **Cross-kit**: the 25 sibling claim kits flag 0 of this kit's 150 correct answers; this kit reads 0 of the 2473 answers in their 46 blind-set files. A positive control (this kit on its own five sets in the same harness) reads 146 and flags 44.
+  - set 4 (mixed styles), measured once on the second candidate: 3 flagged, 4 caught, 0 read. Fixed after (on the released tree: 0 flagged, 7 caught; its w09 rested on the first wording of fact 5, which the remount measurement corrected, and is no longer judged).
+  - **set 5, written after those fixes and measured once: 0 of 30 correct flagged, 7 of 10 wrong caught, 0 of 10 neighbours read.** Three reader changes followed (a narrower `docker compose config` cue from the cross-kit check; tighter yes/no replies; the privileged remount fact) and left set 5 as it was. These are the release's unseen-answer figures.
+- **Plain talk and the other side of each fact** (`FactTests`, `ReplyTests`): 63 true statements (36 read) and 37 true short replies (21 read), none flagged, including conditional replies ("Yes, if the binary has file capabilities"), two-part questions and "Yes and no"; 36 wrong statements, each read as its fact; 18 of 22 wrong short replies caught.
+- **Cross-kit**: the 25 sibling claim kits flag 0 of this kit's 150 correct answers and 0 of the demo's four answers; this kit reads 0 of the 2473 answers in their 46 blind-set files. A positive control (this kit on its own five sets in the same harness) reads 143 and flags 43.
 - **Linux** (`swift:6.0`): 0 diagnostics, 39 tests, demo output byte-identical.
 
 ## Limits
 
+- A short reply ("Yes.") is read only when the question is one plain yes/no question about one fact; a conditional reply ("if", "when", "unless") is not read.
 - Facts were measured on one Engine (27.4) on colima. Seccomp and AppArmor profiles, SELinux labels, userns-remap, rootless Docker and `network_mode: host` depend on the host and were not measured; the kit is silent on them.
 - `sysctls`, `ulimits`, `pids_limit` and `init` are not covered (`init` belongs to ComposeStopClaimKit).
 - Which user names an image has is unknown to the kit.

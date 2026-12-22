@@ -8,7 +8,7 @@ gid and groups, `CapEff`/`CapBnd`, `NoNewPrivs` and seccomp mode from `/proc/sel
 whether it could bind port 80, and what `/tmp` and `/dev/shm` were. Three cases run a long-lived container and use
 `docker compose exec` and `docker compose restart`. It writes `hardening.json`; the case names below are its keys.
 The keys covered: `read_only`, `tmpfs`, `cap_add`, `cap_drop`, `privileged`, `security_opt` (`no-new-privileges`),
-`user` and `group_add`. Every case was run twice with the same results.
+`user` and `group_add`. The oracle ran three times: the 52 cases of the first run gave the same results in all three, the 2 cases added in the second run (`userUnknownUid`, `userUnknownUidGroup`) the same in runs 2 and 3, and the 2 remount cases (`privilegedRemount`, `readOnlyRemount`) ran once, in run 3. `hardening.json` is run 3.
 
 | # | Fact | Measured | Cases |
 |---|------|----------|-------|
@@ -16,7 +16,7 @@ The keys covered: `read_only`, `tmpfs`, `cap_add`, `cap_drop`, `privileged`, `se
 | 2 | `read_only: true` makes the container's root filesystem read-only for every user, root included: writes to `/`, `/etc`, `/run` and `/etc/hosts` fail (`Read-only file system`). | true | `readOnly` |
 | 3 | Under `read_only: true`, `/tmp` is **not** writable unless something is mounted there (`tmpfs: - /tmp`, or a volume). `/dev/shm` stays writable: Docker mounts it as its own 64 MB tmpfs. | true | `readOnly`, `readOnlyTmpfs` |
 | 4 | Named volumes stay writable under `read_only: true`: the key covers the root filesystem only. | true | `readOnlyVolume` |
-| 5 | `read_only: true` also holds for `docker compose exec`, with `-u root` too, and for a `privileged: true` container. | true | `execReadOnly`, `privilegedReadOnly` |
+| 5 | `read_only: true` also holds for `docker compose exec`, with `-u root` too: without `SYS_ADMIN`, `mount -o remount,rw /` fails. A `privileged: true` container starts read-only as well (a plain write fails), but its root **can** remount `/` read-write and then write: `read_only` does not protect a privileged container. | true | `execReadOnly`, `readOnlyRemount`, `privilegedReadOnly`, `privilegedRemount` |
 | 6 | A `tmpfs:` mount is `noexec` by default: a binary copied there could not run; `- /tmp:exec` allowed it. The short syntax takes options after a colon (`- /tmp:size=8m,mode=1777` gave an 8 MB `/tmp`), and a single string (`tmpfs: /tmp`) works too. | true | `readOnlyTmpfs`, `tmpfsExecOption`, `tmpfsSized`, `tmpfsString` |
 | 7 | A `tmpfs:` mount without `size=` is neither unlimited nor 64 MB: it got half of the Docker host's memory (1003812 KB on a VM with 2007628 KB). | true | `readOnlyTmpfs` |
 | 8 | A tmpfs is emptied by `docker compose restart`; a file written to the container's own filesystem survives the restart. | true | `restartTmpfs` |

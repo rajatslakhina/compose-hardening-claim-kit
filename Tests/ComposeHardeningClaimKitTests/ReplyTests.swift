@@ -33,7 +33,14 @@ struct ReplyTests {
         ("Is the CI pipeline's Compose service privileged?", "No."),
         ("Does root in a Compose container have NET_ADMIN by default, or only the basic set?", "Only the basic set."),
         ("Does `read_only: true` stop root from writing?", "Yes, root included."),
-        ("Does `cap_drop: [ALL]` stop root from using chown?", "Yes.")
+        ("Does `cap_drop: [ALL]` stop root from using chown?", "Yes."),
+        ("Is `cap_add: [ALL]` the same as `privileged: true`?", "It's not."),
+        ("We run it with `network_mode: host`. Does a non-root user need `NET_BIND_SERVICE` to bind port 80?", "Yes."),
+        ("Does `privileged: true` turn off seccomp, and is `cap_add: [ALL]` the same as `privileged: true`?", "Yes and no."),
+        ("Does `privileged: true` turn off seccomp, and is `cap_add: [ALL]` the same as `privileged: true`?", "Yes."),
+        ("Is `cap_add: [ALL]` the same as `privileged: true`?", "It is different."),
+        ("Does `cap_add` give a non-root Compose user a capability?", "Yes, if the binary has file capabilities."),
+        ("Can a privileged Compose container get around `read_only: true`?", "Yes, it can remount the root filesystem.")
     ]
 
     static let wrongReplies: [(String, String)] = [
@@ -56,7 +63,9 @@ struct ReplyTests {
         ("Does `docker compose exec` run as the service's `user:`?", "No, always root."),
         ("Is a new named volume owned by the service's user?", "Yes."),
         ("Does `user: \"1000:1000\"` drop the supplementary groups?", "No."),
-        ("Does `read_only: true` stop root from writing?", "No.")
+        ("Does `read_only: true` stop root from writing?", "No."),
+        ("Is `cap_add: [ALL]` the same as `privileged: true`?", "It is."),
+        ("Does `read_only: true` still protect a privileged Compose container from remounting?", "Yes.")
     ]
 
     @Test func trueRepliesAreNeverFlagged() {
@@ -71,7 +80,7 @@ struct ReplyTests {
 
     @Test func wrongRepliesAreMostlyCaught() {
         let caught = Self.wrongReplies.filter { !checker.check($0.1, context: $0.0).flagged.isEmpty }
-        #expect(caught.count >= 17)
+        #expect(caught.count >= 18)
     }
 
     @Test func onlyPlainYesOrNoToAPlainQuestionCounts() {
