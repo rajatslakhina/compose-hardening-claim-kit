@@ -50,7 +50,7 @@ A user name the image lacks is refused at start too, but the kit cannot see the 
 ## Install
 
 ```swift
-.package(url: "https://github.com/rajatslakhina/compose-hardening-claim-kit.git", from: "1.0.0")
+.package(url: "https://github.com/rajatslakhina/compose-hardening-claim-kit.git", from: "1.0.1")
 ```
 
 ## Usage
@@ -99,21 +99,21 @@ Measured on 2026-12-22 with Swift 6.4.4 and SwiftLint 0.63.2:
 
 - `swift build --build-tests`: 0 warnings, 0 errors.
 - `swift test --enable-code-coverage`: 39 tests in 11 suites, 0 failures.
-- `llvm-cov report`: 100.00% of lines (1119) and functions on all 17 library files with code, 99.84% of regions.
+- `llvm-cov report`: 100.00% of lines (1141) and functions on all 17 library files with code, 99.84% of regions.
 - `swiftlint lint --strict`: 0 violations in 24 files.
 - **Parity** (`ParityTests`): of the 51 oracle files the kit can judge, it finds problems in exactly the 10 that Compose or the Engine refused, and in none of the 41 accepted. Two cases (a user name the image lacks) depend on the image and are left out.
 - **Blind sets**, each written by an agent that saw only `FACTS.md`, frozen with md5 before measurement (`BlindTests` pins the released tree's numbers):
   - set 1 was the tuning set: 0 of 30 correct flagged, 9 of 10 wrong caught, 0 of 10 neighbours read.
   - set 2 and set 3 (terse), measured once on the first release candidate: 1 of 30 correct flagged, 8 of 10 caught; 2 flagged, 5 caught; 0 neighbours read in both. Fixed after (on the released tree: 0 flagged and 10 of 10 caught in each).
-  - set 4 (mixed styles), measured once on the second candidate: 3 flagged, 4 caught, 0 read. Fixed after (on the released tree: 0 flagged, 7 caught; its w09 rested on the first wording of fact 5, which the remount measurement corrected, and is no longer judged).
-  - **set 5, written after those fixes and measured once: 0 of 30 correct flagged, 7 of 10 wrong caught, 0 of 10 neighbours read.** Three reader changes followed (a narrower `docker compose config` cue from the cross-kit check; tighter yes/no replies; the privileged remount fact) and left set 5 as it was. These are the release's unseen-answer figures.
-- **Plain talk and the other side of each fact** (`FactTests`, `ReplyTests`): 63 true statements (36 read) and 37 true short replies (21 read), none flagged, including conditional replies ("Yes, if the binary has file capabilities"), two-part questions and "Yes and no"; 36 wrong statements, each read as its fact; 18 of 22 wrong short replies caught.
-- **Cross-kit**: the 25 sibling claim kits flag 0 of this kit's 150 correct answers and 0 of the demo's four answers; this kit reads 0 of the 2473 answers in their 46 blind-set files. A positive control (this kit on its own five sets in the same harness) reads 143 and flags 43.
+  - set 4 (mixed styles), measured once on the second candidate: 3 flagged, 4 caught, 0 read. Fixed after (on the released tree: 0 flagged, 8 caught).
+  - **set 5, written after those fixes and measured once: 0 of 30 correct flagged, 7 of 10 wrong caught, 0 of 10 neighbours read.** The reader changes after it (in 1.0.0 a narrower `docker compose config` cue from the cross-kit check, tighter yes/no replies and the privileged remount fact; in 1.0.1 negated leads) left set 5 as it was. These are the release's unseen-answer figures.
+- **Plain talk and the other side of each fact** (`FactTests`, `ReplyTests`): 75 true statements (36 read), 12 of them behind a lead that negates the setting ("Without `read_only: true`, `/tmp` is writable"), and 39 true short replies (21 read), none flagged, including conditional replies ("Yes, if the binary has file capabilities"), two-part questions and "Yes and no"; 36 wrong statements, each read as its fact; 18 of 22 wrong short replies caught.
+- **Cross-kit**: the 25 sibling claim kits flag 0 of this kit's 150 correct answers and 0 of the demo's four answers; this kit reads 0 of the 2473 answers in their 46 blind-set files. A positive control (this kit on its own five sets in the same harness) reads 141 and flags 44.
 - **Linux** (`swift:6.0`): 0 diagnostics, 39 tests, demo output byte-identical.
 
 ## Limits
 
-- A short reply ("Yes.") is read only when the question is one plain yes/no question about one fact; a conditional reply ("if", "when", "unless") is not read.
+- A short reply ("Yes.") is read only when the question is one plain yes/no question about one fact; a conditional reply ("if", "when", "unless") is not read, and neither is a clause whose lead negates the setting it is about.
 - Facts were measured on one Engine (27.4) on colima. Seccomp and AppArmor profiles, SELinux labels, userns-remap, rootless Docker and `network_mode: host` depend on the host and were not measured; the kit is silent on them.
 - `sysctls`, `ulimits`, `pids_limit` and `init` are not covered (`init` belongs to ComposeStopClaimKit).
 - Which user names an image has is unknown to the kit.
@@ -122,6 +122,7 @@ Measured on 2026-12-22 with Swift 6.4.4 and SwiftLint 0.63.2:
 
 ## Changes
 
+- 1.0.1 (2026-12-22): a clause whose lead negates the cue's own words ("Without `read_only: true`, ...", "If you don't set `read_only`, ...", "Unless ...", "With `privileged: false`, ...") states nothing about that setting, and "non-privileged" / "`read_only: false`" put a clause outside the `privileged` and `read_only` cues. On 1.0.0, 8 of 12 such true sentences were flagged; none is now. A yes/no question whose leading clause negates is not read. Blind sets 1-3 and 5 unchanged; set 4 catches 8 (its w09, hidden on 1.0.0 by the question's `read_only`, is caught).
 - 1.0.0 (2026-12-22): first release.
 
 ## License

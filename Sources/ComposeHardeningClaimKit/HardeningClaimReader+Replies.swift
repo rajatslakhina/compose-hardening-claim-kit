@@ -39,6 +39,8 @@ extension HardeningClaimReader {
         // "Before we switch, does it change ...?": the question starts after a leading clause that is not a question.
         if let start = auxiliaries.compactMap({ ask.range(of: ", " + $0 + " ", options: .caseInsensitive)?.lowerBound })
             .min(), !auxiliaries.contains(String(ask.prefix { $0 != " " }).folded) {
+            // "If I don't set `read_only`, can root write?" asks about the setting's absence: not read.
+            guard !FactReader.negates(String(ask[..<start])) else { return nil }
             ask = String(ask[ask.index(start, offsetBy: 2)...])
         }
         var words = ask.split(separator: " ").map(String.init)

@@ -18,7 +18,7 @@ extension FactCue {
                         "can't modify", "cannot modify", "can no longer write", "won't be able to write",
                         "can't touch", "cannot touch", "can't create", "cannot create"],
                 elsewhere: ["/tmp", "tmp", "/dev/shm", "dev/shm", "shm", "volume", "volumes", "named volume",
-                            "tmpfs", "exec", "docker compose exec", "privileged", "bind mount"]),
+                            "tmpfs", "exec", "docker compose exec", "privileged", "bind mount", "read_only: false"]),
         FactCue(fact: .readOnlyKeepsTmp,
                 subjects: ["/tmp", "tmp", "temp directory", "temp dir", "temporary files", "temp files"],
                 alsoNeeds: [Cue.readOnly],
@@ -33,7 +33,8 @@ extension FactCue {
                 elsewhere: ["with a tmpfs", "with tmpfs", "tmpfs mount", "tmpfs mounted", "mounted tmpfs",
                             "a tmpfs on", "tmpfs on /tmp", "tmpfs at /tmp", "if you mount", "once you mount",
                             "when you mount", "after you mount", "after mounting", "volume on /tmp", "volume at /tmp",
-                            "tmpfs:", "- /tmp", "/tmp:", "unlike /tmp", "except /tmp", "but not /tmp"]),
+                            "tmpfs:", "- /tmp", "/tmp:", "unlike /tmp", "except /tmp", "but not /tmp",
+                            "read_only: false"]),
         FactCue(fact: .readOnlyKeepsShm,
                 subjects: ["/dev/shm", "dev/shm", "shared memory", "shm"],
                 alsoNeeds: [Cue.readOnly],
@@ -42,7 +43,7 @@ extension FactCue {
                        "not writable", "isn't writable", "can't write", "cannot write"],
                 keeps: ["is read-only", "also read-only", "read-only too", "becomes read-only", "fails", "blocked",
                         "erofs", "affected", "not affected", "isn't affected", "unaffected"],
-                elsewhere: ["shm_size", "size", "64 mb", "64mb", "64m"]),
+                elsewhere: ["shm_size", "size", "64 mb", "64mb", "64m", "read_only: false"]),
         FactCue(fact: .readOnlyCoversVolumes,
                 subjects: ["volume", "volumes", "named volume", "named volumes", "mounted volumes", "data volume",
                            "data volumes", "volume mounts"],
@@ -61,7 +62,7 @@ extension FactCue {
                         "aren't writable", "isn't writable", "can't write", "cannot write", "unaffected"],
                 elsewhere: [":ro", "ro flag", "mount option", "read_only: true on the mount", "mount's own",
                             "volume's own", "/tmp", "tmpfs", "/dev/shm", "bind mount", "bind mounts",
-                            "host directory"]),
+                            "host directory", "read_only: false"]),
         FactCue(fact: .readOnlyBypassed,
                 subjects: ["docker compose exec", "compose exec", "exec", "-u root", "exec -u root", "exec as root"],
                 alsoNeeds: [Cue.readOnly],
@@ -82,7 +83,9 @@ extension FactCue {
                        "makes it writable", "switch it back", "turn it back", "flip it back", "escape",
                        "can't remount", "cannot remount", "can't undo", "cannot undo"],
                 keeps: ["protects", "protected", "still protects", "keeps it read-only", "stays read-only",
-                        "holds", "doesn't protect", "does not protect", "no protection", "not protected"])
+                        "holds", "doesn't protect", "does not protect", "no protection", "not protected"],
+                elsewhere: ["non-privileged", "unprivileged", "not privileged", "privileged: false",
+                            "without privileged", "isn't privileged"])
     ]
 
     static let tmpfsCues: [FactCue] = [

@@ -52,7 +52,8 @@ struct FactTests {
         #expect(covered == Set(HardeningFact.allCases))
     }
 
-    /// True statements of the same facts, from the other side too: none is flagged.
+    /// True statements of the same facts, from the other side too, and behind a lead that negates the setting
+    /// ("Without `read_only: true`, `/tmp` is writable"; 1.0.1): none is flagged.
     static let trueStatements: [String] = [
         "With `read_only: true`, root can't write to `/etc` either.",
         "`read_only: true` applies to root as well, so writes to `/usr` fail.",
@@ -116,7 +117,19 @@ struct FactTests {
         "With `cap_add`, a non-root process can use the capability if the binary has file capabilities.",
         "A privileged container can remount `/` read-write, so `read_only: true` doesn't protect it.",
         "`read_only: true` is no protection for a privileged container: root can run `mount -o remount,rw /`.",
-        "In a privileged container a plain write still fails with `read_only: true`."
+        "In a privileged container a plain write still fails with `read_only: true`.",
+        "Without `read_only: true`, `/tmp` is writable.",
+        "If you don't set `read_only`, the app can write to `/tmp`.",
+        "Without `privileged: true`, seccomp stays on and `/dev` stays limited.",
+        "Without `cap_drop`, root can still chown files.",
+        "With `privileged: false`, `cap_drop: [ALL]` removes every capability.",
+        "A non-privileged container can't remount `/`, so `read_only: true` holds there.",
+        "Without `no-new-privileges`, setuid binaries can still gain privileges.",
+        "If `user:` isn't set, `docker compose exec` runs as root.",
+        "Without a tmpfs, `/tmp` is read-only under `read_only: true`.",
+        "Unless you set `read_only: true`, root can write to `/etc`.",
+        "With no `cap_add`, root doesn't have `NET_ADMIN`.",
+        "Without `privileged`, `cap_drop: [ALL]` takes every capability away."
     ]
 
     @Test func trueStatementsAreNeverFlagged() {

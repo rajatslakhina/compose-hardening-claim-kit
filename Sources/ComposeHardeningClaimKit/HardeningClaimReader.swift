@@ -71,7 +71,8 @@ public struct HardeningClaimReader: Sendable {
             // A pronoun's antecedent, or the question a reply leans on, tells what the clause is about, as much as a
             // leading condition does.
             let lead = stated ?? (pronoun ? previous : nil) ?? (fromQuestion ? question : nil)
-            var read = FactReader.statements(scan, condition: condition, stated: lead, sentence: text)
+            var read = FactReader.statements(scan, condition: condition, stated: lead, sentence: text,
+                                             negatedBy: stated ?? (pronoun ? previous : nil))
             if read.isEmpty, fromQuestion { read = Self.answered(raw, question: question) }
             kinds += read.map { .statement($0.fact, says: $0.says) }
         }

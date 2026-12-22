@@ -16,6 +16,8 @@ extension FactCue {
                         "only capabilities", "just capabilities", "only adds capabilities", "just adds capabilities",
                         "more than", "goes further", "goes beyond", "further than", "no different", "difference",
                         "differences"],
+                elsewhere: ["non-privileged", "unprivileged", "not privileged", "privileged: false",
+                            "without privileged", "isn't privileged"],
                 codeCounts: true),
         FactCue(fact: .privilegedDisablesSeccomp,
                 subjects: Cue.privileged,
@@ -28,7 +30,9 @@ extension FactCue {
                         "isolated", "hidden", "only capabilities", "just capabilities", "only adds capabilities",
                         "just adds capabilities", "still filtered", "unchanged", "read-only"],
                 elsewhere: ["cap_add: [all]", "cap_add all", "cap_add: all", "cap_drop", "user:", "non-root",
-                            "nonroot", "read_only", "read-only", "readonly", "devices:", "device:"]),
+                            "nonroot", "read_only", "read-only", "readonly", "devices:", "device:", "non-privileged",
+                            "unprivileged", "not privileged", "privileged: false", "without privileged",
+                            "isn't privileged"]),
         FactCue(fact: .capDropLimitsPrivileged,
                 subjects: ["cap_drop", "drop", "dropping", "drops", "dropped"],
                 alsoNeeds: [Cue.privileged],
@@ -40,8 +44,9 @@ extension FactCue {
                 keeps: ["ignored", "ignores", "pointless", "useless", "overridden", "overrides", "wins",
                         "still has all", "still gets all", "all 41", "still all", "trumps", "beats",
                         "ends up with none", "with none"],
-                elsewhere: ["read_only", "read-only", "user:", "non-root", "nonroot", "seccomp", "devices",
-                            "instead of", "rather than"],
+                elsewhere: ["user:", "non-root", "nonroot", "seccomp", "devices", "instead of", "rather than",
+                            "non-privileged", "unprivileged", "not privileged", "privileged: false",
+                            "without privileged", "isn't privileged"],
                 codeCounts: true),
         FactCue(fact: .capsReachNonRoot,
                 subjects: Cue.nonRoot,
@@ -58,7 +63,7 @@ extension FactCue {
                 elsewhere: ["port 80", "port", "ports", "bind", "binding", "listen", "1024", "no-new-privileges",
                             "nonewprivileges", "read_only", "read-only", "exec", "user: root", "as root user",
                             "volume", "volumes", "file capabilities", "file capability", "if the binary",
-                            "ambient capabilities"])
+                            "ambient capabilities", "privileged: false"])
     ]
 
     static let noNewPrivilegesCues: [FactCue] = [

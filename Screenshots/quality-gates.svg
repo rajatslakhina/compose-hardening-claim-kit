@@ -12,7 +12,7 @@
 <rect x="20" y="138" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="157" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="157" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">llvm-cov&#160;(17&#160;library&#160;files)</text>
-<text x="520" y="157" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">100.00%&#160;lines&#160;(1119),&#160;100.00%&#160;functions,&#160;99.84%&#160;regions</text>
+<text x="520" y="157" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">100.00%&#160;lines&#160;(1141),&#160;100.00%&#160;functions,&#160;99.84%&#160;regions</text>
 <rect x="20" y="172" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="191" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="191" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swiftlint&#160;lint&#160;--strict</text>

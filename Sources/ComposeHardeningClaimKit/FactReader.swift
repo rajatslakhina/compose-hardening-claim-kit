@@ -11,8 +11,11 @@ enum FactReader {
     /// elsewhere counts as much as one in the clause. `sentence` is the whole sentence: the topic words a cue also
     /// needs may sit in another of its clauses ("With `read_only: true` the root is locked, and volumes stay
     /// writable").
+    /// `negatedBy` is the lead whose negation counts: the clause's own condition or a pronoun's antecedent, not the
+    /// question a short reply leans on ("Why can't my service bind port 80?" asks about a failure; it does not
+    /// describe a setting's absence).
     static func statements(_ scan: Scan, condition: String?, stated: String? = nil,
-                           sentence: String = "") -> [Statement] {
+                           sentence: String = "", negatedBy: String? = nil) -> [Statement] {
         let around = Sentences.plain(condition ?? "")
         let lead = Sentences.plain(stated ?? "")
         let whole = Sentences.plain(sentence)
@@ -20,8 +23,12 @@ enum FactReader {
         // about a subject it could borrow from the question or the clause before.
         let opening = scan.plain.prefix(while: { !$0.isWhitespace })
         let named = specificSubjects.filter { opening.hasPrefix($0) }
+        // "Without `read_only: true`, `/tmp` is writable": a lead that negates the cue's own words describes the
+        // setting's absence, so the clause says nothing about the setting.
+        let negatedLead = negates(negatedBy)
         return FactCue.all.compactMap { cue -> Statement? in
-            guard named.isEmpty || about(cue.subjects, scan, "") || cue.subjects.contains(where: named.contains),
+            guard !negatedLead || !((cue.subjects + cue.alsoNeeds.flatMap(\.self)).contains { lead.contains($0) }),
+                  named.isEmpty || about(cue.subjects, scan, "") || cue.subjects.contains(where: named.contains),
                   about(cue.subjects, scan, around),
                   cue.alsoNeeds.allSatisfy({ about($0, scan, around) || about($0, Scan(Clause(whole)), "") }),
                   scan.match(cue.elsewhere, code: true) == nil, !Words.containsAny(lead, cue.elsewhere) else {
@@ -29,6 +36,16 @@ enum FactReader {
             }
             return says(cue, scan).map { Statement(fact: cue.fact, says: $0) }
         }
+    }
+
+    /// A leading condition that negates what it names: "without ...", "unless ...", "if you don't set ...",
+    /// "with `privileged: false`".
+    static func negates(_ lead: String?) -> Bool {
+        guard let lead else { return false }
+        let text = HardeningClaimReader.normalized(lead)
+        let plain = Sentences.plain(text)
+        return Sentences.negationCount(Sentences.prose(text)) > 0 || Words.containsAny(plain, ["without", "unless"])
+            || plain.contains(": false") || plain.contains("=false")
     }
 
     /// Subjects that name a key, a path or a flag: `/dev/shm`, `cap_drop`, `user:`.

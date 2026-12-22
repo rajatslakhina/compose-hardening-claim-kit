@@ -40,7 +40,9 @@ struct ReplyTests {
         ("Does `privileged: true` turn off seccomp, and is `cap_add: [ALL]` the same as `privileged: true`?", "Yes."),
         ("Is `cap_add: [ALL]` the same as `privileged: true`?", "It is different."),
         ("Does `cap_add` give a non-root Compose user a capability?", "Yes, if the binary has file capabilities."),
-        ("Can a privileged Compose container get around `read_only: true`?", "Yes, it can remount the root filesystem.")
+        ("Can a privileged Compose container get around `read_only: true`?", "Yes, it can remount the root filesystem."),
+        ("If I don't set `read_only` in Compose, can root write to /etc?", "Yes."),
+        ("Without `privileged: true` in Compose, does seccomp stay on?", "Yes.")
     ]
 
     static let wrongReplies: [(String, String)] = [
